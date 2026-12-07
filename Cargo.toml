@@ -16,9 +16,9 @@ path = "src/main.rs"
 
 [dependencies]
 # blvm-node for module system integration (sled: ModuleDb / open_module_db; crates.io sdk 0.1.5 gap)
-blvm-node = { version = ">=0.1, <1", features = ["sled"] }
+blvm-node = { version = "0.1", features = ["sled"] }
 # Protocol layer for transaction/block types
-blvm-protocol = ">=0.1, <1"
+blvm-protocol = "0.1"
 
 # Async runtime
 tokio = { version = "1.48", features = ["full"] }
@@ -56,9 +56,9 @@ futures = "0.3"
 async-trait = "0.1"
 
 # blvm-sdk for ModuleBootstrap (env-based bootstrap)
-blvm-sdk = { version = ">=0.1, <1", default-features = false, features = ["node"] }
+blvm-sdk = { version = "0.1", default-features = false, features = ["node"] }
 # blvm-sdk-macros for #[config]
-blvm-sdk-macros = ">=0.1, <1"
+blvm-sdk-macros = "0.1"
 
 # Local monorepo: sibling paths override the version pins above.
 # Strip this section in CI/release (BTCDecoded/rust-ci/strip-patch-crates-io@main).
