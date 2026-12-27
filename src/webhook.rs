@@ -22,11 +22,13 @@ pub struct GovernanceWebhookClient {
 }
 
 /// Post a governance record only when this module published it.
+/// Decision: docs/decisions/forward-only-own-governance-events.md
 pub(crate) fn forward_governance_event(source_module: &str, module_id: &str) -> bool {
     !module_id.is_empty() && source_module == module_id
 }
 
 /// How many times `notify_governance_event` posts. An omitted count posts once.
+/// Decision: docs/decisions/retry-count-is-total-posts.md
 pub(crate) fn webhook_post_attempts(retry_count: Option<u32>) -> u32 {
     match retry_count {
         Some(count) if count > 0 => count,
@@ -159,6 +161,8 @@ impl GovernanceWebhookClient {
             return Ok(());
         }
 
+        // Proposal posts use webhook_url. commons_url does not receive them.
+        // Decision: docs/decisions/proposal-webhook-needs-webhook-url.md
         let Some(url) = self.webhook_url.as_ref() else {
             return Ok(());
         };
