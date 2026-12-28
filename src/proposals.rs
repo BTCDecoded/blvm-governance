@@ -2,6 +2,7 @@
 //!
 //! The module API writes proposals. A `ModuleEvent` on the bus is not a vote,
 //! a create, or a merge: any loaded module can publish those names.
+//! Decision: docs/decisions/proposal-bus-is-not-a-write-path.md
 
 use blvm_node::module::ipc::protocol::ModuleMessage;
 use serde::{Deserialize, Serialize};

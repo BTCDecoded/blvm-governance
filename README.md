@@ -2,6 +2,8 @@
 
 Governance webhook and proposal module for blvm-node.
 
+Comment decisions: [docs/decisions/README.md](docs/decisions/README.md).
+
 ## Overview
 
 This module is not loaded by a fresh node. Add it on a node you run. It posts events to a URL. On one machine it can also listen and forward block posts to `blvm-commons`. It does not start `blvm-commons`, and it does not accept GitHub webhooks.

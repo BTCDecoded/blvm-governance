@@ -24,6 +24,7 @@ pub enum Inbound {
 
 /// Where this process posts its own blocks.
 /// `commons_url` wins, so a proxy does not post back to its own listen address.
+/// Decision: docs/decisions/commons-url-wins-for-block-posts.md
 pub fn block_post_url(webhook_url: Option<&str>, commons_url: Option<&str>) -> Option<String> {
     if let Some(base) = filled(commons_url) {
         return Some(format!("{}/webhooks/block", base.trim_end_matches('/')));
@@ -31,6 +32,8 @@ pub fn block_post_url(webhook_url: Option<&str>, commons_url: Option<&str>) -> O
     filled(webhook_url).map(str::to_string)
 }
 
+/// Forward only a JSON body with a string `block_hash`. Other JSON is ignored.
+/// Decision: docs/decisions/proxy-forwards-only-block-bodies.md
 pub fn classify_inbound(body: &[u8]) -> Inbound {
     match serde_json::from_slice::<Value>(body) {
         Ok(value) if value.get("block_hash").and_then(Value::as_str).is_some() => Inbound::Block,
